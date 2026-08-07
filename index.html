@@ -3,102 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Only-4-you</title>
+<title>Only4trial</title>
 
-<style>
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:#f5f5f5;
-}
-
-.box{
-  background:white;
-  padding:32px 24px;
-  border-radius:16px;
-  text-align:center;
-  box-shadow:0 8px 24px rgba(0,0,0,.12);
-  width:min(90vw,420px);
-}
-
-h2{
-  margin:0 0 24px;
-  font-size:28px;
-}
-
-button{
-  width:100%;
-  padding:14px 16px;
-  margin:10px 0;
-  font-size:16px;
-  cursor:pointer;
-  border:1px solid #999;
-  background:#f7f7f7;
-  border-radius:8px;
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <div class="box">
-    <h2>Welcome to Our Website</h2>
 
-    <button id="googleLogin">Login with Google</button>
-    <button id="guestLogin">Continue Without Login</button>
-    <script type="module">
+<div class="box">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+<h1 id="title">Loading...</h1>
 
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup
-} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+<p id="message">
+Please wait...
+</p>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCCEZ90Sb1J2GaGzRKQWHwD42biumfVTas",
-  authDomain: "only4trial-64b90.firebaseapp.com",
-  projectId: "only4trial-64b90",
-  storageBucket: "only4trial-64b90.firebasestorage.app",
-  messagingSenderId: "287533211650",
-  appId: "1:287533211650:web:a11c6b2c2fc9f7b63d871b",
-  measurementId: "G-WZY2YDC5WT"
-};
+<button id="googleLogin">
+Login with Google
+</button>
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
-      document.getElementById("googleLogin").onclick = async () => {
-
-  try {
-
-    const result = await signInWithPopup(auth, provider);
-
-    alert("Welcome " + result.user.displayName);
-
-    document.body.innerHTML =
-      "<h1 style='text-align:center;margin-top:100px;'>Nothing for you</h1>";
-
-} catch (e) {
-    alert(e.message);
-}
-
-}; // Google Login function यहीं खत्म
-
-document.getElementById("guestLogin").onclick = () => {
-
-    document.body.innerHTML =
-        "<h1 style='text-align:center;margin-top:100px;'>Nothing for you</h1>";
-
-};
-
-</script>
+<button id="guestLogin">
+Continue Without Login
+</button>
 
 </div>
+
+<script type="module" src="app.js"></script>
 
 </body>
 </html>
