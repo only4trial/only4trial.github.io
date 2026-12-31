@@ -10,6 +10,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 
@@ -34,6 +35,11 @@ export const provider = new GoogleAuthProvider();
 // Helper: single place to call signInWithPopup to ensure same module instance is used
 export async function signInWithGooglePopup() {
   return await signInWithPopup(auth, provider);
+}
+
+// Helper: sign out the current user
+export async function signOutUser() {
+  return await signOut(auth);
 }
 
 // Helper: read the home doc

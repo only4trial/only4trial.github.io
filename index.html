@@ -1,34 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Only4trial</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Only4trial — Luxury interactive lighting experience. Sign in with Google or continue as a guest.">
+  <meta name="theme-color" content="#080706">
+  <meta property="og:title" content="Only4trial">
+  <meta property="og:description" content="Welcome to Only4trial. Sign in with Google or continue without login.">
+  <meta property="og:type" content="website">
+  <title>Only4trial</title>
 
-<link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="assets/lamps/01-royal-gold.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <!-- Subtle ambient lighting backdrop tinted by active lamp theme -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
-<div class="box">
+  <main class="page-shell">
+    <!-- Status / Error banner (replaces native alerts) -->
+    <div id="statusBanner" class="status-banner" role="status" aria-live="polite" hidden>
+      <span id="statusText"></span>
+      <button type="button" id="retryBtn" class="retry-link" hidden>Retry</button>
+    </div>
 
-<h1 id="title">Loading...</h1>
+    <!-- Entry / Login View -->
+    <section id="entryView" class="entry-view" aria-label="Only4trial sign in">
+      <!-- Interactive Luxury Lamp Stage -->
+      <div class="lamp-viewport">
+        <div id="lampStage" class="lamp-stage" role="group" aria-label="Interactive table lamp">
+          <div class="lamp-glow" aria-hidden="true"></div>
 
-<p id="message">
-Please wait...
-</p>
+          <!-- Dual crossfading pixel-aligned lamp renders -->
+          <img
+            id="lampImgA"
+            class="lamp-img is-active"
+            src="assets/lamps/01-royal-gold.webp"
+            alt="Only4trial Royal Gold table lamp"
+            width="720"
+            height="960"
+            decoding="async"
+            draggable="false"
+          >
+          <img
+            id="lampImgB"
+            class="lamp-img"
+            src="assets/lamps/01-royal-gold.webp"
+            alt=""
+            aria-hidden="true"
+            width="720"
+            height="960"
+            decoding="async"
+            draggable="false"
+          >
 
-<button id="googleLogin">
-Login with Google
-</button>
+          <!-- Realistic flash pulse under the shade during switch click -->
+          <div id="lampSwitchPulse" class="lamp-switch-pulse" aria-hidden="true"></div>
 
-<button id="guestLogin">
-Continue Without Login
-</button>
+          <!-- Edge blending vignettes so photo merges seamlessly into dark room -->
+          <div class="lamp-vignette" aria-hidden="true"></div>
 
-</div>
+          <!-- Realistic Interactive Hanging Pull-Cord -->
+          <button
+            type="button"
+            id="pullCord"
+            class="pull-cord"
+            aria-label="Pull cord to change lamp color. Currently Royal Gold, 1 of 12."
+            title="Pull or click to change lamp color"
+          >
+            <span class="cord-grommet" aria-hidden="true"></span>
+            <span id="cordPendulum" class="cord-pendulum" aria-hidden="true">
+              <span class="cord-track">
+                <span id="cordChainInner" class="cord-chain-inner">
+                  <span id="cordBeads" class="cord-beads"></span>
+                  <span class="cord-knob">
+                    <span class="cord-knob-collar"></span>
+                    <span class="cord-knob-ball"></span>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
 
-<script type="module" src="app.js"></script>
+      <!-- Brand & Existing Authentication Controls -->
+      <div class="login-panel">
+        <h1 id="title" class="brand-title">Only<span class="brand-accent">4</span>trial</h1>
+        <p id="message" class="subtitle">Welcome to Only4trial</p>
 
+        <div class="actions">
+          <button type="button" id="googleLogin" class="btn btn-google">
+            <span class="google-icon-wrap" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+            </span>
+            <span id="googleLoginText">Login with Google</span>
+          </button>
+
+          <button type="button" id="guestLogin" class="btn btn-guest">
+            Continue Without Login
+          </button>
+        </div>
+
+        <p id="themeReadout" class="theme-readout" aria-live="polite" aria-atomic="true">
+          <span id="themeDot" class="theme-dot" aria-hidden="true"></span>
+          <span id="themeName">Royal Gold</span>
+          <span class="theme-sep" aria-hidden="true">·</span>
+          <span id="themeCount">1/12</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Authenticated / Guest Welcome View -->
+    <section id="sessionView" class="session-card" aria-live="polite" hidden>
+      <div class="brand-mark" aria-hidden="true">O<span class="brand-accent">4</span></div>
+      <div id="userAvatar" class="avatar" aria-hidden="true">G</div>
+      <h1 id="sessionHeading" class="session-heading">Welcome</h1>
+      <p id="sessionSubtext" class="subtitle"></p>
+
+      <div class="session-info">
+        <span id="sessionBadge" class="session-badge"></span>
+        <p id="sessionMessage" class="session-message"></p>
+      </div>
+
+      <button type="button" id="signOutBtn" class="btn btn-guest">
+        Back to Login
+      </button>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
